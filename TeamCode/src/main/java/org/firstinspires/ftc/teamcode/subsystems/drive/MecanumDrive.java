@@ -2,8 +2,6 @@ package org.firstinspires.ftc.teamcode.subsystems.drive;
 
 
 
-
-
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
@@ -26,10 +24,10 @@ public class MecanumDrive extends Subsystem {
 
         // Initialize the hardware variables. Note that the strings used here must correspond
         // to the names assigned during the robot configuration step on the DS or RC devices.
-        frontLeftDrive = hardwareMap.get(DcMotor.class, HardwareNames.fl); //0
-        backLeftDrive = hardwareMap.get(DcMotor.class, HardwareNames.bl); //3
-        frontRightDrive = hardwareMap.get(DcMotor.class, HardwareNames.fr); //1
-        backRightDrive = hardwareMap.get(DcMotor.class, HardwareNames.br); //2
+        frontLeftDrive = hardwareMap.get(DcMotor.class, HardwareNames.fl);
+        backLeftDrive = hardwareMap.get(DcMotor.class, HardwareNames.bl);
+        frontRightDrive = hardwareMap.get(DcMotor.class, HardwareNames.fr);
+        backRightDrive = hardwareMap.get(DcMotor.class, HardwareNames.br);
 
         // ########################################################################################
         // !!!            IMPORTANT Drive Information. Test your motor directions.            !!!!!
@@ -98,14 +96,18 @@ public class MecanumDrive extends Subsystem {
         this.yaw     =  yaw;
     }
 
+    public int getBackRightEncoderTicks() {
+        return backRightDrive.getCurrentPosition();
+    }
+
     public void toggleMode(){
         this.slowmode = !slowmode;
     }
 
     @Override
     public void writeTelemetry(Telemetry telemetry) {
-        //telemetry.addData("Front left/Right", "%4.2f, %4.2f", frontLeftDrive.getPower(), frontRightDrive.getPower());
-        //telemetry.addData("Back  left/Right", "%4.2f, %4.2f", backLeftDrive.getPower(), backRightDrive.getPower());
-        //telemetry.addData("SlowMode", slowmode ? "On":"Off");
+        telemetry.addData("Front left/Right", "%4.2f, %4.2f", frontLeftDrive.getPower(), frontRightDrive.getPower());
+        telemetry.addData("Back  left/Right", "%4.2f, %4.2f", backLeftDrive.getPower(), backRightDrive.getPower());
+        telemetry.addData("SlowMode", slowmode ? "On":"Off");
     }
 }

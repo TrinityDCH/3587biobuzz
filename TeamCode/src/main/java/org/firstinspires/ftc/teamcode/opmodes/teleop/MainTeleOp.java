@@ -35,6 +35,13 @@ public class MainTeleOp extends LinearOpMode {
                 // You could use readings from April Tags here to give a new known position to the pinpoint
                 robot.pinpoint.pinpoint.setPosition(new Pose2D(DistanceUnit.INCH, 0, 0, AngleUnit.DEGREES, 0));
             }
+            robot.intake.setDriverInput(gamepad1.right_trigger,gamepad1.left_trigger);
+            robot.transfer.setDriverInput(gamepad1.dpad_up, gamepad1.dpad_down);
+            if (gamepad1.y) {
+                robot.shooter.toggleShooter();
+            }
+            robot.turret.setDriverInput(gamepad1.dpad_right, gamepad1.dpad_left);
+            //robot.hood.setDriverInput(gamepad1.right_bumper, gamepad1.left_bumper);
 
 
 
