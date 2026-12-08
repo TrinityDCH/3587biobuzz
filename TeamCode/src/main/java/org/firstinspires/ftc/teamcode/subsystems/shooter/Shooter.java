@@ -8,8 +8,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.common.HardwareNames;
 import org.firstinspires.ftc.teamcode.common.Subsystem;
-import org.firstinspires.ftc.teamcode.subsystems.drive.Pinpoint;
-import org.firstinspires.ftc.teamcode.subsystems.shooter.ShooterConstants;
+
 public class Shooter extends Subsystem {
 
     private DcMotorEx pollen_flywheel = null;
@@ -20,6 +19,7 @@ public class Shooter extends Subsystem {
     //double nectarGoalSpeed;
     double currentPollenVelocity;
     //double currentNectarVelocity;
+    boolean pollenblock;
     boolean pollenReady;
     //boolean nectarReady;
     private boolean enabled;
@@ -69,7 +69,7 @@ public class Shooter extends Subsystem {
 
         //Tests if the speed is within 10% of goal speed for accuracy.
         if (enabled) {
-            if (currentPollenVelocity / pollenGoalSpeed >= .9) {
+            if (currentPollenVelocity / pollenGoalSpeed >= .95) {
                 pollenReady = true;
             } else {
                 pollenReady = false;
@@ -81,10 +81,19 @@ public class Shooter extends Subsystem {
                 //nectarReady = false;
             //}
         }
-        //Auto opens and closes the gate based on if the speed reaches target velocity or not.
+        //Gate now opens if prompted to open, shooter must be enabled and at the right speed.
         //TODO: test if these angles work
-        if (pollenReady) {
-            pollen_gate.setPosition(0);
+        if (enabled) {
+            if (pollenblock) {
+                if (pollenReady) {
+                    pollen_gate.setPosition(0);
+                }
+                else {
+                    pollen_gate.setPosition(0);
+                }
+            } else {
+                pollen_gate.setPosition(.3);
+            }
         }
         else {
             pollen_gate.setPosition(.3);
@@ -101,6 +110,9 @@ public class Shooter extends Subsystem {
     public void toggleShooter() {
         enabled = !enabled;
     }
+    public void toggleGate(){
+        pollenblock = !pollenblock;
+    }
 
     @Override
     public void writeTelemetry(Telemetry telemetry) {
@@ -108,7 +120,7 @@ public class Shooter extends Subsystem {
         telemetry.addData("Actual Velocity (ticks/s)", currentPollenVelocity);
         //telemetry.addData("Target Velocity (ticks/s)", nectarGoalSpeed);
         //telemetry.addData("Actual Velocity (ticks/s)", currentNectarVelocity);
-        telemetry.addData("Pollen Motor Ready:", pollenReady);
+        telemetry.addData("Pollen Motor Ready:", pollenblock);
         //telemetry.addData("Nectar Motor Ready:", nectarReady);
     }
 }

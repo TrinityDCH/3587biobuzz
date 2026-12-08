@@ -26,6 +26,9 @@ public class ShooterTest extends LinearOpMode {
 
             if (gamepad1.y) {
                 robot.shooter.toggleShooter();
+            }
+            if (gamepad1.x) {
+                robot.shooter.toggleGate();
             } //If the shooter code works, add this to the main.
 
 

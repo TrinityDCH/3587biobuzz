@@ -11,8 +11,8 @@ import org.firstinspires.ftc.teamcode.common.Subsystem;
 public class Transfer extends Subsystem {
 
     private DcMotor transfer = null;
-    private boolean up;
-    private boolean down;
+    private boolean Right;
+    private boolean Left;
     double transferPower;
 
     public Transfer(HardwareMap hardwareMap){
@@ -37,10 +37,10 @@ public class Transfer extends Subsystem {
     @Override
     public void periodic() {
 
-        if (up) {
+        if (Right) {
             transferPower = .75;
         }
-        else if (down) {
+        else if (Left) {
             transferPower = -.75;
         }
         else {
@@ -50,9 +50,9 @@ public class Transfer extends Subsystem {
         transfer.setPower(transferPower);
     }
     //Sets variables for trigger power.
-    public void setDriverInput(boolean up, boolean down){
-        this.up = up;
-        this.down =  down;
+    public void setDriverInput(boolean right, boolean left){
+        this.Right = right;
+        this.Left =  left;
     }
 
 

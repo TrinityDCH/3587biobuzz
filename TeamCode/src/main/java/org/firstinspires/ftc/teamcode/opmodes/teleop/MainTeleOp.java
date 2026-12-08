@@ -36,9 +36,12 @@ public class MainTeleOp extends LinearOpMode {
                 robot.pinpoint.pinpoint.setPosition(new Pose2D(DistanceUnit.INCH, 0, 0, AngleUnit.DEGREES, 0));
             }
             robot.intake.setDriverInput(gamepad1.right_trigger,gamepad1.left_trigger);
-            robot.transfer.setDriverInput(gamepad1.dpad_up, gamepad1.dpad_down);
+            robot.transfer.setDriverInput(gamepad1.right_bumper, gamepad1.left_bumper);
             if (gamepad1.y) {
                 robot.shooter.toggleShooter();
+            }
+            if (gamepad1.x) {
+                robot.shooter.toggleGate();
             }
             robot.turret.setDriverInput(gamepad1.dpad_right, gamepad1.dpad_left);
             //robot.hood.setDriverInput(gamepad1.right_bumper, gamepad1.left_bumper);
