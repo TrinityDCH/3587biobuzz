@@ -89,7 +89,7 @@ public class Shooter extends Subsystem {
                     pollen_gate.setPosition(0);
                 }
                 else {
-                    pollen_gate.setPosition(0);
+                    pollen_gate.setPosition(.3);
                 }
             } else {
                 pollen_gate.setPosition(.3);
