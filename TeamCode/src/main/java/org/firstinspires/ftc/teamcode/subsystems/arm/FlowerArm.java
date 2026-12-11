@@ -9,9 +9,8 @@ import org.firstinspires.ftc.teamcode.common.Subsystem;
 
 public class FlowerArm extends Subsystem {
     private Servo flowerArm = null;
-    private boolean right;
-    private boolean left;
-
+    private boolean arm = false;
+    double servopos;
     public FlowerArm(HardwareMap hardwareMap){
 
         // Initialize the hardware variables. Note that the strings used here must correspond
@@ -19,28 +18,24 @@ public class FlowerArm extends Subsystem {
         flowerArm = hardwareMap.get(Servo.class, HardwareNames.flower); //TODO: Replace this with control station connection
 
         flowerArm.setDirection(Servo.Direction.FORWARD);
+        servopos = -.3;
     }
 
     @Override
     public void periodic() {
-        double servopos = 0;
-        if (right) {
-            servopos = .5;
-        }
-        else if (left) {
-            servopos -= 67;
+        if (arm) {
+            servopos = .55;
         }
         else {
-            servopos = 0;
+            servopos = -.3;
         }
         //Sets intake motor power.
         //Because trigger float values are automatically between 0 and 1, no normalization is needed.
         flowerArm.setPosition(servopos);
     }
     //Sets variables for trigger power.
-    public void setDriverInput(boolean right, boolean left){
-        this.right = right;
-        this.left =  left;
+    public void toggleArm(){
+        arm = !arm;
     }
 
 

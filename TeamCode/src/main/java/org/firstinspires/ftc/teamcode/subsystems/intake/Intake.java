@@ -14,7 +14,7 @@ public class Intake extends Subsystem {
     private DcMotor intake = null;
     private float right;
     private float left;
-    float intakePower;
+    double intakePower;
 
     public Intake(HardwareMap hardwareMap){
 
@@ -39,10 +39,10 @@ public class Intake extends Subsystem {
     public void periodic() {
 
         if (right != 0) {
-            intakePower = right/2;
+            intakePower = right*.9;
         }
         else if (left != 0) {
-            intakePower = -left/2;
+            intakePower = -left*.9;
         }
         else {
             intakePower = 0;

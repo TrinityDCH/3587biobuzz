@@ -86,17 +86,17 @@ public class Shooter extends Subsystem {
         if (enabled) {
             if (pollenblock) {
                 if (pollenReady) {
-                    pollen_gate.setPosition(0);
+                    pollen_gate.setPosition(.35);
                 }
                 else {
-                    pollen_gate.setPosition(.3);
+                    pollen_gate.setPosition(0);
                 }
             } else {
-                pollen_gate.setPosition(.3);
+                pollen_gate.setPosition(0);
             }
         }
         else {
-            pollen_gate.setPosition(.3);
+            pollen_gate.setPosition(.35);
         }
 
         //if (nectarReady) {

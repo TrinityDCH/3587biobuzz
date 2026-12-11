@@ -33,7 +33,7 @@ public class HardwareNames {
 
     public static final String limelight = "limelight";
     public static final String hive_camera = "hive_camera";
-    public static final String flower = "flower";
+    public static final String flower = "flower"; // 1 control hub
 
     // Color Sensors
     public static final String color1 = "col1"; //0 expansion

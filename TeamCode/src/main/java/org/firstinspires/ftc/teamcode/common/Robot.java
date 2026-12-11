@@ -26,7 +26,7 @@ public class Robot {
     public final Shooter shooter;
     public final Turret turret;
     //public final Hood hood;
-    //public final FlowerArm arm;
+    public final FlowerArm arm;
     private final List<Subsystem> subsystems;
 
     public Robot(HardwareMap hardwareMap){
@@ -38,10 +38,10 @@ public class Robot {
         shooter = new Shooter(hardwareMap);
         turret = new Turret(hardwareMap, drive);
         //hood = new Hood(hardwareMap);
-        //arm = new FlowerArm(hardwareMap);
+        arm = new FlowerArm(hardwareMap);
 
         //REMINDER: add subsystems to this list when they're created.
-        subsystems = Arrays.asList(drive, pinpoint, intake, transfer, shooter, turret); //Arm, turretcam, and hood aren't added yet.
+        subsystems = Arrays.asList(drive, pinpoint, intake, transfer, shooter, turret, arm); //Arm, turretcam, and hood aren't added yet.
     }
 
     public void periodic(){
@@ -53,7 +53,7 @@ public class Robot {
         shooter.periodic();
         turret.periodic();
         //hood.periodic();
-        //arm.periodic();
+        arm.periodic();
     }
 
     public void writeTelemetry(Telemetry telemetry){

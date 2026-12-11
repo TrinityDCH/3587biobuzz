@@ -44,6 +44,9 @@ public class MainTeleOp extends LinearOpMode {
                 robot.shooter.toggleGate();
             }
             robot.turret.setDriverInput(gamepad1.dpad_right, gamepad1.dpad_left);
+            if (gamepad1.dpadUpWasPressed()) {
+                robot.arm.toggleArm();
+            }
             //robot.hood.setDriverInput(gamepad1.right_bumper, gamepad1.left_bumper);
 
 
