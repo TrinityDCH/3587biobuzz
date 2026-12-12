@@ -20,7 +20,7 @@ public class Shooter extends Subsystem {
     double currentPollenVelocity;
     //double currentNectarVelocity;
     boolean pollenblock = false;
-    boolean pollenReady;
+    public static boolean pollenReady;
     //boolean nectarReady;
     private boolean enabled;
 
