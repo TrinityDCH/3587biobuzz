@@ -24,10 +24,10 @@ public class ShooterTest extends LinearOpMode {
 
         while (opModeIsActive()){
 
-            if (gamepad1.xWasPressed()) {
+            if (gamepad1.aWasPressed()) {
                 robot.shooter.toggleShooter();
             }
-            if (gamepad1.yWasPressed()) {
+            if (gamepad1.xWasPressed()) {
                 robot.shooter.toggleGate();
             } //If the shooter code works, add this to the main.
 
